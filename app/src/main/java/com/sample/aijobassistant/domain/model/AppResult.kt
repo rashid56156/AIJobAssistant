@@ -22,13 +22,3 @@ enum class ErrorType {
     PDF_PARSE_FAILURE,
     UNKNOWN
 }
-
-inline fun <T> AppResult<T>.onSuccess(action: (T) -> Unit): AppResult<T> {
-    if (this is AppResult.Success) action(data)
-    return this
-}
-
-inline fun <T> AppResult<T>.onError(action: (AppResult.Error) -> Unit): AppResult<T> {
-    if (this is AppResult.Error) action(this)
-    return this
-}
