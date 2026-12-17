@@ -30,7 +30,7 @@ object NetworkModule {
         // the API key travels in a request header and we don't want it ever
         // landing in Logcat, even in debug builds.
         val logging = HttpLoggingInterceptor().apply {
-            level = HttpLoggingInterceptor.Level.BODY
+            level = HttpLoggingInterceptor.Level.BASIC
         }
         return OkHttpClient.Builder()
             // OkHttp's defaults (10s connect/read/write) are too tight for
